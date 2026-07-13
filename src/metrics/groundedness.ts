@@ -1,13 +1,17 @@
 /**
- * groundedness — content-word overlap between answer and retrieved context
+ * lexicalOverlapGroundedness — content-word overlap between answer and retrieved context
  *
- * Approximates "is the answer supported by the context?" without an LLM judge.
- * Strips stop-words, then measures what fraction of the answer's content tokens
- * appear anywhere in the context.
+ * A LEXICAL PROXY for groundedness: strips stop-words, then measures what
+ * fraction of the answer's content tokens appear verbatim in the retrieved context.
  *
- * Threshold for "grounded": ≥ 0.4 in practice (see tests for calibration).
- * An LLM judge could replace this for higher precision; this version is
- * deterministic and runs in CI without any API keys.
+ * Limitations (known, intentional):
+ *   - Penalises paraphrasing and synonyms as hallucinations (false positives).
+ *   - Does NOT detect semantic faithfulness.
+ *   - A proper groundedness metric requires an LLM judge or embedding similarity,
+ *     both of which need API keys and are excluded from CI.
+ *
+ * Use this as a cheap signal, not a ground truth. The exported name
+ * `groundedness` is kept for API compatibility; the docstring is the contract.
  */
 
 const STOPWORDS = new Set([
